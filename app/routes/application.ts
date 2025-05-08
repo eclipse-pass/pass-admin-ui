@@ -10,10 +10,10 @@ export default class ApplicationRoute extends Route {
   constructor(...args: any[]) {
     super(...args);
     // embroider macros should ensure that mirage code is tree-shaken out of production build
-    if (macroCondition(isDevelopingApp() && !isTesting())) {
-      const startMirage: any = importSync('pass-admin-ui/mirage/server');
-      startMirage.default({});
-    }
+    // if (macroCondition(isDevelopingApp() && !isTesting())) {
+    //   const startMirage: any = importSync('pass-admin-ui/mirage/server');
+    //   startMirage.default({});
+    // }
   }
 
   model() {

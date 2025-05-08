@@ -1,6 +1,5 @@
 import Component from '@glimmer/component';
 import { LinkTo } from '@ember/routing';
-import svgJar from 'ember-svg-jar/helpers/svg-jar';
 
 interface Signature {
   Args: {
@@ -28,7 +27,6 @@ export default class SidebarItem extends Component<Signature> {
           "group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-400 hover:bg-gray-800 hover:text-white"
         }}
       >
-        {{svgJar this.iconComponent}}
         {{this.args.label}}
       </LinkTo>
     </li>

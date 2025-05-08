@@ -51,6 +51,8 @@ export default class HttpOnly extends Base {
   async authenticate() {
     const url = `/user/whoami`;
 
+    debugger;
+
     let response = await fetch(url);
 
     if (response.ok) {

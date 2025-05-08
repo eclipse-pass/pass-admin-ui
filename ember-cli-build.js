@@ -1,5 +1,4 @@
-'use strict';
-
+'use strict';;
 const EmberApp = require('ember-cli/lib/broccoli/ember-app');
 
 const Funnel = require('broccoli-funnel');
@@ -8,27 +7,29 @@ const { MergeTrees } = require('broccoli-merge-trees');
 
 const isProduction = EmberApp.env() === 'production';
 
-module.exports = function (defaults) {
+const {
+  compatBuild
+} = require("@embroider/compat");
+
+module.exports = async function(defaults) {
+  const {
+    buildOnce
+  } = await import("@embroider/vite");
+
   const app = new EmberApp(defaults, {
     'ember-cli-babel': { enableTypeScriptTransform: true },
 
     // Add options here
     trees: { app: getAppTree() },
   });
-
-  const { Webpack } = require('@embroider/webpack');
-  return require('@embroider/compat').compatBuild(app, Webpack, {
+  return compatBuild(app, buildOnce, {
     staticAddonTestSupportTrees: true,
     staticAddonTrees: true,
     staticHelpers: true,
     staticModifiers: true,
     staticComponents: true,
     staticEmberSource: true,
-    skipBabel: [
-      {
-        package: 'qunit',
-      },
-    ],
+
     packagerOptions: {
       webpackConfig: {
         module: {
@@ -49,7 +50,7 @@ module.exports = function (defaults) {
           ],
         },
       },
-    },
+    }
   });
 };
 

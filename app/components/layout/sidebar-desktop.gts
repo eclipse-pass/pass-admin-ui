@@ -1,7 +1,7 @@
 import Component from '@glimmer/component';
 import { service } from '@ember/service';
 import SidebarItem from 'pass-admin-ui/components/layout/sidebar-item';
-
+//
 import type RouterService from '@ember/routing/router-service';
 
 interface Signature {
@@ -41,13 +41,7 @@ export default class SidebarDesktop extends Component<Signature> {
           <ul role="list" class="flex flex-1 flex-col gap-y-7">
             <li>
               <ul role="list" class="-mx-2 space-y-1">
-                {{#each SIDEBAR_ITEMS as |item|}}
-                  <SidebarItem
-                    @currentRoute={{this.currentRoute}}
-                    @value={{item.value}}
-                    @label={{item.label}}
-                  />
-                {{/each}}
+                {{#each SIDEBAR_ITEMS as |item|}}{{/each}}
               </ul>
             </li>
           </ul>
