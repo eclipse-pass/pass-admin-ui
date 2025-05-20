@@ -12,6 +12,7 @@ export default class ApplicationComponent extends Component<ApplicationRouteSign
   <template>
     {{pageTitle "PassAdminUi"}}
 
+    <div class="test-force-style">Hello</div>
     <Layout>
       {{outlet}}
     </Layout>

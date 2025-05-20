@@ -3,6 +3,11 @@ import { extensions, classicEmberSupport, ember } from "@embroider/vite";
 import { babel } from "@rollup/plugin-babel";
 
 export default defineConfig({
+  base: "/app/",
+  server: {
+    host: true,
+    allowedHosts: true,
+  },
   plugins: [
     classicEmberSupport(),
     ember(),
